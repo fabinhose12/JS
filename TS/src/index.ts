@@ -23,65 +23,75 @@ const produto1 = criarProduto(1, "Produto A", 10.99, 100);
 const produto2 = criarProduto(2, "Produto B", 15.49, 50);
 const produtos: Produto[] = [produto1, produto2];
 
-
 function consultarProduto(id: number): string {
-const produto = produtos.find((p) => p.id === id);  
-if (produto) {
+  const produto = buscarProdutoPorId(id);
+
+  if (produto) {
     return produto.name;
-}
-return "Produto não encontrado";
+  }
+
+  return "Produto não encontrado";
 }
 
 type ResultadoOperacao =
   | { sucesso: true; produto: Produto }
   | { sucesso: false; mensagem: string };
 
-function registrarEntrada(idProduto: number, quantidade: number): ResultadoOperacao {
-  const produto = produtos.find((p) => p.id === idProduto);
-  
+function registrarEntrada(
+  idProduto: number,
+  quantidade: number,
+): ResultadoOperacao {
+  const produto = buscarProdutoPorId(idProduto);
+
   if (!produto) {
     return { sucesso: false, mensagem: "Produto não encontrado" };
   }
-  
+
   if (quantidade <= 0) {
     return {
       sucesso: false,
-      mensagem: "Quantidade inválida"
+      mensagem: "Quantidade inválida",
     };
   }
-
 
   produto.stock += quantidade;
 
   return {
     sucesso: true,
-    produto: produto
+    produto: produto,
   };
 }
 
-function registrarSaida(idProduto: number, quantidade: number): ResultadoOperacao {
-  const produto = produtos.find((p) => p.id === idProduto);
+function registrarSaida(
+  idProduto: number,
+  quantidade: number,
+): ResultadoOperacao {
+const produto = buscarProdutoPorId(idProduto);
   if (!produto) {
     return { sucesso: false, mensagem: "Produto não encontrado" };
   }
   if (quantidade <= 0) {
     return {
       sucesso: false,
-      mensagem: "Quantidade inválida"
+      mensagem: "Quantidade inválida",
     };
   }
   if (produto.stock < quantidade) {
     return {
       sucesso: false,
-      mensagem: "Estoque insuficiente"
+      mensagem: "Estoque insuficiente",
     };
   }
   produto.stock -= quantidade;
 
   return {
     sucesso: true,
-    produto: produto
+    produto: produto,
   };
+}
+
+function buscarProdutoPorId(id: number): Produto | undefined {
+  return produtos.find((produto) => produto.id === id);
 }
 
 console.log(consultarProduto(1)); // Output: Produto A
