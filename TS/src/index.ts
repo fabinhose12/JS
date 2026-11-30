@@ -66,7 +66,7 @@ function registrarSaida(
   idProduto: number,
   quantidade: number,
 ): ResultadoOperacao {
-const produto = buscarProdutoPorId(idProduto);
+  const produto = buscarProdutoPorId(idProduto);
   if (!produto) {
     return { sucesso: false, mensagem: "Produto não encontrado" };
   }
@@ -94,6 +94,10 @@ function buscarProdutoPorId(id: number): Produto | undefined {
   return produtos.find((produto) => produto.id === id);
 }
 
+function listarProdutosComEstoqueBaixo(limite: number): Produto[] {
+  return produtos.filter((produto) => produto.stock <= limite);
+}
+
 console.log(consultarProduto(1)); // Output: Produto A
 console.log(consultarProduto(3)); // Output: Produto não encontrado
 console.log(registrarEntrada(1, 20));
@@ -106,3 +110,6 @@ console.log(registrarSaida(2, 60));
 console.log(registrarSaida(1, 0));
 console.log(registrarSaida(1, -5));
 console.log(registrarSaida(99, 10));
+console.log(listarProdutosComEstoqueBaixo(10));
+console.log(listarProdutosComEstoqueBaixo(50));
+console.log(listarProdutosComEstoqueBaixo(100));
