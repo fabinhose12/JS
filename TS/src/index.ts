@@ -98,6 +98,10 @@ function listarProdutosComEstoqueBaixo(limite: number): Produto[] {
   return produtos.filter((produto) => produto.stock <= limite);
 }
 
+function calcularValorTotalEstoque(): number {
+  return produtos.reduce((total, produto) => total + produto.price * produto.stock, 0);
+}
+
 console.log(consultarProduto(1)); // Output: Produto A
 console.log(consultarProduto(3)); // Output: Produto não encontrado
 console.log(registrarEntrada(1, 20));
@@ -113,3 +117,4 @@ console.log(registrarSaida(99, 10));
 console.log(listarProdutosComEstoqueBaixo(10));
 console.log(listarProdutosComEstoqueBaixo(50));
 console.log(listarProdutosComEstoqueBaixo(100));
+console.log(calcularValorTotalEstoque())
