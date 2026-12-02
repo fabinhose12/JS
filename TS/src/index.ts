@@ -102,6 +102,27 @@ function calcularValorTotalEstoque(): number {
   return produtos.reduce((total, produto) => total + produto.price * produto.stock, 0);
 }
 
+interface ResumoEstoque {
+  totalProdutos: number;
+  totalUnidades: number;
+  valorTotal: number;
+  produtosSemEstoque: number;
+}
+
+function gerarResumoEstoque(): ResumoEstoque {
+  const totalProdutos = produtos.length;
+  const totalUnidades = produtos.reduce((total, produto) => total + produto.stock, 0);
+  const valorTotal = calcularValorTotalEstoque();
+  const produtosSemEstoque = produtos.filter((produto) => produto.stock === 0).length;
+
+  return {
+    totalProdutos,
+    totalUnidades,
+    valorTotal,
+    produtosSemEstoque,
+  };
+}
+
 console.log(consultarProduto(1)); // Output: Produto A
 console.log(consultarProduto(3)); // Output: Produto não encontrado
 console.log(registrarEntrada(1, 20));
@@ -118,3 +139,4 @@ console.log(listarProdutosComEstoqueBaixo(10));
 console.log(listarProdutosComEstoqueBaixo(50));
 console.log(listarProdutosComEstoqueBaixo(100));
 console.log(calcularValorTotalEstoque())
+console.log(gerarResumoEstoque());
