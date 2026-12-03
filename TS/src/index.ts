@@ -1,9 +1,4 @@
-interface Produto {
-  id: number;
-  name: string;
-  price: number;
-  stock: number;
-}
+import type { Produto } from "./types/Produto";
 
 function criarProduto(
   id: number,
@@ -99,7 +94,10 @@ function listarProdutosComEstoqueBaixo(limite: number): Produto[] {
 }
 
 function calcularValorTotalEstoque(): number {
-  return produtos.reduce((total, produto) => total + produto.price * produto.stock, 0);
+  return produtos.reduce(
+    (total, produto) => total + produto.price * produto.stock,
+    0,
+  );
 }
 
 interface ResumoEstoque {
@@ -111,9 +109,14 @@ interface ResumoEstoque {
 
 function gerarResumoEstoque(): ResumoEstoque {
   const totalProdutos = produtos.length;
-  const totalUnidades = produtos.reduce((total, produto) => total + produto.stock, 0);
+  const totalUnidades = produtos.reduce(
+    (total, produto) => total + produto.stock,
+    0,
+  );
   const valorTotal = calcularValorTotalEstoque();
-  const produtosSemEstoque = produtos.filter((produto) => produto.stock === 0).length;
+  const produtosSemEstoque = produtos.filter(
+    (produto) => produto.stock === 0,
+  ).length;
 
   return {
     totalProdutos,
@@ -138,5 +141,5 @@ console.log(registrarSaida(99, 10));
 console.log(listarProdutosComEstoqueBaixo(10));
 console.log(listarProdutosComEstoqueBaixo(50));
 console.log(listarProdutosComEstoqueBaixo(100));
-console.log(calcularValorTotalEstoque())
+console.log(calcularValorTotalEstoque());
 console.log(gerarResumoEstoque());
