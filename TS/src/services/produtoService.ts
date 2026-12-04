@@ -123,3 +123,17 @@ import type { Produto } from "../types/Produto.js";
         produtosSemEstoque,
     };
     }
+
+    export function atualizarPrecoProduto(idProduto: number, novoPreco: number): 
+    Produto | null {
+    const produto = buscarProdutoPorId(idProduto);
+    if (!produto) {
+        return null;
+    }
+    if (novoPreco <= 0) {
+    return null;
+    }
+    
+    produto.price = novoPreco;
+    return produto;
+    }

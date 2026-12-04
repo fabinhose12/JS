@@ -4,3 +4,4 @@ export interface Produto {
   price: number;
   stock: number;
 }
+

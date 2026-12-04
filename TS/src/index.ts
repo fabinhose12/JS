@@ -5,6 +5,7 @@ import {
   listarProdutosComEstoqueBaixo,
   calcularValorTotalEstoque,
   gerarResumoEstoque,
+  atualizarPrecoProduto,
 } from "./services/produtoService.js";
 
 console.log(consultarProduto(1));
@@ -28,3 +29,13 @@ console.log(listarProdutosComEstoqueBaixo(100));
 
 console.log(calcularValorTotalEstoque());
 console.log(gerarResumoEstoque());
+
+atualizarPrecoProduto(1, 25.9);
+atualizarPrecoProduto(99, 25.9);
+atualizarPrecoProduto(1, 0);
+atualizarPrecoProduto(1, -10);
+
+console.log(atualizarPrecoProduto(1, 25.90));
+console.log(atualizarPrecoProduto(99, 25.90));
+console.log(atualizarPrecoProduto(1, 0));
+console.log(atualizarPrecoProduto(1, -10));
