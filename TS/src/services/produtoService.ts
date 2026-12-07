@@ -124,16 +124,21 @@ import type { Produto } from "../types/Produto.js";
     };
     }
 
-    export function atualizarPrecoProduto(idProduto: number, novoPreco: number): 
-    Produto | null {
+    export function atualizarPrecoProduto(
+    idProduto: number,
+    novoPreco: number
+    ): ResultadoOperacao {
     const produto = buscarProdutoPorId(idProduto);
+
     if (!produto) {
-        return null;
+        return { sucesso: false, mensagem: "Produto não encontrado" };
     }
+
     if (novoPreco <= 0) {
-    return null;
+        return { sucesso: false, mensagem: "Preço inválido" };
     }
-    
+
     produto.price = novoPreco;
-    return produto;
+
+    return { sucesso: true, produto: produto };
     }
