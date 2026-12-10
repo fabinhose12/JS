@@ -142,3 +142,9 @@ import type { Produto } from "../types/Produto.js";
 
     return { sucesso: true, produto: produto };
     }
+
+    export function buscarProdutosPorNome(nome: string): Produto[] {
+    return produtos.filter((produto) =>
+        produto.name.toLowerCase().includes(nome.toLowerCase()),
+    );
+    }
