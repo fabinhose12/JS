@@ -7,6 +7,7 @@ import {
   gerarResumoEstoque,
   atualizarPrecoProduto,
   buscarProdutosPorNome,
+  ordenarProdutosPorPreco,
 } from "./services/produtoService.js";
 
 console.log(consultarProduto(1));
@@ -46,3 +47,6 @@ console.log(buscarProdutosPorNome("produto a"));
 console.log(buscarProdutosPorNome("B"));
 console.log(buscarProdutosPorNome("inexistente"));
 console.log(buscarProdutosPorNome(""));
+
+console.log(ordenarProdutosPorPreco("asc"));
+console.log(ordenarProdutosPorPreco("desc"));

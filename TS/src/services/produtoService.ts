@@ -148,3 +148,14 @@ import type { Produto } from "../types/Produto.js";
         produto.name.toLowerCase().includes(nome.toLowerCase()),
     );
     }
+
+    export function ordenarProdutosPorPreco(ordem: "asc" | "desc"): Produto[] {
+    const copia = [...produtos];
+    return copia.sort((a, b) => {
+        if (ordem === "asc") {
+        return a.price - b.price;
+        } else {
+        return b.price - a.price;
+        }
+    });
+    }
