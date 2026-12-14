@@ -159,3 +159,8 @@ import type { Produto } from "../types/Produto.js";
         }
     });
     }
+    export function listarProdutosPaginados(pagina: number, limite: number): Produto[] {
+    const inicio = (pagina - 1) * limite;
+    const fim = inicio + limite;
+    return produtos.slice(inicio, fim);
+    }

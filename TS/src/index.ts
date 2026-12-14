@@ -8,6 +8,7 @@ import {
   atualizarPrecoProduto,
   buscarProdutosPorNome,
   ordenarProdutosPorPreco,
+  listarProdutosPaginados,
 } from "./services/produtoService.js";
 
 console.log(consultarProduto(1));
@@ -50,3 +51,8 @@ console.log(buscarProdutosPorNome(""));
 
 console.log(ordenarProdutosPorPreco("asc"));
 console.log(ordenarProdutosPorPreco("desc"));
+
+console.log(listarProdutosPaginados(3, 1));
+console.log(listarProdutosPaginados(1, 2));
+console.log(listarProdutosPaginados(0, 1));
+console.log(listarProdutosPaginados(1, 0));
