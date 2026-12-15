@@ -9,6 +9,7 @@ import {
   buscarProdutosPorNome,
   ordenarProdutosPorPreco,
   listarProdutosPaginados,
+  buscarProdutosPorFaixaDePreco
 } from "./services/produtoService.js";
 
 console.log(consultarProduto(1));
@@ -56,3 +57,11 @@ console.log(listarProdutosPaginados(3, 1));
 console.log(listarProdutosPaginados(1, 2));
 console.log(listarProdutosPaginados(0, 1));
 console.log(listarProdutosPaginados(1, 0));
+
+console.log(buscarProdutosPorFaixaDePreco(10, 20));
+console.log(buscarProdutosPorFaixaDePreco(10, 30));
+console.log(buscarProdutosPorFaixaDePreco(25, 30));
+console.log(buscarProdutosPorFaixaDePreco(30, 50));
+console.log(buscarProdutosPorFaixaDePreco(-1, 20));
+console.log(buscarProdutosPorFaixaDePreco(30, 10));
+console.log(buscarProdutosPorFaixaDePreco(15.49, 15.49));

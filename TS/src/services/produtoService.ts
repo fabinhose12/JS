@@ -164,3 +164,10 @@ import type { Produto } from "../types/Produto.js";
     const fim = inicio + limite;
     return produtos.slice(inicio, fim);
     }
+    export function buscarProdutosPorFaixaDePreco(precoMinimo: number, precoMaximo: number): Produto[] {
+    const validacaoPreco = precoMinimo >= 0 && precoMaximo >= precoMinimo;
+    if (!validacaoPreco) {
+        return [];
+    }
+    return produtos.filter((produto) => produto.price >= precoMinimo && produto.price <= precoMaximo);
+}
